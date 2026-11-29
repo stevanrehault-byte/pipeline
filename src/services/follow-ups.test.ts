@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Contact } from "@/data/contact-repository";
 import {
   dueFollowUps,
+  followUpParts,
   formatFollowUp,
   parisToday,
   toFollowUp,
@@ -45,6 +46,10 @@ describe("relances : heure de Paris", () => {
 
   it("affiche « 25/11 · 09:30 (heure de Paris) »", () => {
     expect(formatFollowUp("2026-11-25T09:30")).toBe("25/11 · 09:30 (heure de Paris)");
+  });
+
+  it("découpe une relance en jour « 24/11 » et heure « 09:30 » pour le tableau", () => {
+    expect(followUpParts("2026-11-24T09:30")).toEqual({ day: "24/11", time: "09:30" });
   });
 });
 

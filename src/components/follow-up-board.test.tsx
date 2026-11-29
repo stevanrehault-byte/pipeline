@@ -36,6 +36,18 @@ describe("FollowUpBoard", () => {
     expect(html).toContain("Boulangerie Martin");
   });
 
+  it("précise « Heure de Paris » de façon visible dans l'en-tête", () => {
+    const html = render([due(0)]);
+
+    expect(html).toMatch(/<th[^>]*>Heure de Paris<\/th>/);
+  });
+
+  it("affiche le jour d'une relance en retard", () => {
+    const html = render([due(1)]);
+
+    expect(html).toContain("24/11");
+  });
+
   it("marque une relance d'hier « RETARD 1 J » en ambre", () => {
     const html = render([due(1)]);
 

@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { RowActionForm } from "@/components/row-action-form";
-import type { DueFollowUp } from "@/services/follow-ups";
+import { followUpParts, type DueFollowUp } from "@/services/follow-ups";
 
 type FollowUpBoardProps = {
   items: DueFollowUp[];
@@ -45,7 +45,7 @@ export function FollowUpBoard({ items, completeAction }: FollowUpBoardProps) {
         <thead className="border-b border-border text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-2 font-heading font-semibold uppercase tracking-wider">
-              Heure
+              Heure de Paris
             </th>
             <th scope="col" className="px-4 py-2 font-heading font-semibold uppercase tracking-wider">
               Contact
@@ -60,14 +60,13 @@ export function FollowUpBoard({ items, completeAction }: FollowUpBoardProps) {
         </thead>
         <tbody className="divide-y divide-border">
           {items.map(({ contact, lateDays }) => {
-            const [date, time] = contact.followUpAt!.split("T");
-            const [, month, day] = date.split("-");
+            const { day, time } = followUpParts(contact.followUpAt!);
             return (
               <tr key={contact.id}>
                 <td className="px-4 py-3 tabular-nums">
                   <span className="text-base font-semibold">{time}</span>
                   {lateDays > 0 && (
-                    <span className="block text-muted-foreground">{`${day}/${month}`}</span>
+                    <span className="block text-muted-foreground">{day}</span>
                   )}
                 </td>
                 <td className="px-4 py-3">

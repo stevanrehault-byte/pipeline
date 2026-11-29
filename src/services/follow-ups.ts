@@ -40,10 +40,16 @@ export function toFollowUp(date: string, time: string): string | null {
   return `${d[0]}T${t[0]}`;
 }
 
-export function formatFollowUp(followUpAt: string): string {
+// Jour « 24/11 » et heure « 09:30 » d'une relance, en heure de Paris.
+export function followUpParts(followUpAt: string): { day: string; time: string } {
   const [date, time] = followUpAt.split("T");
   const [, month, day] = date.split("-");
-  return `${day}/${month} · ${time} (heure de Paris)`;
+  return { day: `${day}/${month}`, time };
+}
+
+export function formatFollowUp(followUpAt: string): string {
+  const { day, time } = followUpParts(followUpAt);
+  return `${day} · ${time} (heure de Paris)`;
 }
 
 function daysBetween(from: string, to: string): number {
