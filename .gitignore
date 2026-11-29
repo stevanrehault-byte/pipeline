@@ -56,3 +56,6 @@ CLAUDE.local.md
 
 # Playwright MCP : captures et journaux locaux (contiennent des données de contacts)
 .playwright-mcp/
+
+# Worktrees Claude Code (copies de travail isolées)
+.claude/worktrees/

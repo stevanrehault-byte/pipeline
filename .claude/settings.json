@@ -8,7 +8,8 @@
       "Bash(git status *)",
       "Bash(git log *)",
       "Bash(git diff *)",
-      "Bash(git check-ignore *)"
+      "Bash(git check-ignore *)",
+      "Bash(git worktree *)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -33,6 +34,9 @@
       "Bash(rm -rf *)",
       "Bash(rm -fr *)"
     ]
+  },
+  "worktree": {
+    "baseRef": "head"
   },
   "hooks": {
     "PostToolUse": [
